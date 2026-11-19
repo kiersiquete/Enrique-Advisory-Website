@@ -1,6 +1,6 @@
-# Enrique Design Refresh - Updated November 12, 2026
+# Gilbert Devlyn Design Refresh - Updated November 19, 2026
 
-The single task list is section 23 of `Gilbert_Devlin_Website_SOP.md`. This document records implementation choices and test evidence, not a second backlog.
+The single task list is section 23 of `Gilbert_Devlyn_Website_SOP.md`. This document records implementation choices and test evidence, not a second backlog. Enrique remains credited as the source of the supplied design feedback; Gilbert Devlyn is the website/client name.
 
 ## Implemented
 
@@ -19,12 +19,24 @@ The single task list is section 23 of `Gilbert_Devlin_Website_SOP.md`. This docu
 
 ## Review Decisions
 
-- Contact opens an email to the existing `info@gilbertdevlyn.com` address. No separate Contact page or booking integration was supplied.
+- The November 19 feedback removes the duplicate plain Self-Assessment navigation link. Desktop keeps one purple assessment CTA; mobile keeps one assessment entry in its menu. Footer contact links and conversation CTAs still open email to `info@gilbertdevlyn.com`; no separate Contact page or booking integration was supplied.
 - The PDFs disagree on FFI membership/certification wording. The site uses certification wording, not the unconfirmed Fellow claim.
 - The supplied Denver degree label differs from existing site content. The existing IMBA and Management/Marketing wording is retained pending Enrique's confirmation.
 - The new Home reference has no video section. The implementation follows the new reference; a real Gilbert video remains a separate content decision.
-- The Home self-assessment image was replaced with the user-approved Vlada Karpovich photograph from Pexels on November 12. Source and license are recorded in `docs/image-credits.md`. The separate Services preview photograph is unchanged.
-- The hero uses a flat light-sage background instead of the reference fade. Compact typography and the modal process presentation are responsive adaptations, not pixel-identical copies.
+- Both Home consultation images now use the client-supplied recreated demonstrations featuring Gilbert, explicitly approved by the user on November 19. The former Pexels image remains available but is not displayed. Provenance is recorded in `docs/image-credits.md`.
+- The white-to-sage gradient is restored on all four public page heroes. The enlarged logo tagline spans the wordmark width. Phone layouts retain readable typography, compact disclosures and accessible controls.
+
+## November 19 Document Corrections
+
+Sources: [Gilbert Devlyn - Live version feedback](https://docs.google.com/document/d/1pB-DoiXkK-Yj-vQUOWPbtzAViNSFpv70EWYyUOZ7kTo/edit) and the supplied `correcciones.docx`. Both are implemented and locally verified. The user approved publication on November 19; live deployment verification remains pending.
+
+- All seven visual feedback points: full-width readable tagline; consistent headline/button capitalization; no duplicate desktop assessment link; restored gradients; modal intro divider, outlined steps and result chips; outlined profile-use block and separated actions/consent; approved replacement consultation images.
+- All thirteen distinct bilingual copy changes: 5+ years of committee experience; 12+ years operational/executive leadership; iPEC coaching credential; Family Council & Family Agreements; a consistent non-judgmental assessment introduction; revised About headline; Bridging Generations; Confidentiality Throughout; footer description; Services headline; Services introduction; What You Can Expect; Start With A Conversation closing copy.
+- The detailed About biography distinguishes committee chairmanship since 2025 from committee membership experience. IMD is described as a Board Director Diploma. Current non-executive board experience is distinct from independent board director services offered. No direct ICF qualification is implied.
+- The same assessment-introduction heading is reused on Home, About and the Self-Assessment landing page. Headings/buttons use the requested initial capitals while paragraphs and official institution names retain natural casing.
+- The service closing action opens a conversation by email, with assessment secondary. It does not claim to book a calendar appointment.
+- Regression coverage: `npm run verify`; eight English/Spanish viewport pairs from 320px through 1440px, including landscape phones; six full 50-question journeys; results charts; refresh/resume; mocked save/retry; eight profile validation/focus/privacy checks. Tests block live writes and email sends. Screenshots are under `output/mobile` and `output/website-review`.
+- React Doctor's changed-files scan reported no issues; its remote score endpoint was unavailable. The existing build chunk-size warning remains. Physical iPhone/Android and production delivery were not retested by this revision.
 
 ## Verification
 
@@ -58,8 +70,15 @@ The single task list is section 23 of `Gilbert_Devlin_Website_SOP.md`. This docu
 - One clearly labeled synthetic assessment remains in the production database for verification. No consultation request, extra participant invitation or duplicate test submission was sent.
 - The delivered email lacks the Invite Someone action despite a one-person group. Inspect production `PUBLIC_SITE_URL`: the email builder suppresses the invitation when no valid public origin is available. This is a likely configuration cause, not a directly inspected environment value. The false-success/retry bugs also remain open.
 
+## Mobile and Navigation Follow-up - November 12
+
+- Mobile updates were deployed in `99a69b1`; the header Self-Assessment link followed in `541a442`.
+- Both languages were checked at eight phone, landscape, tablet and desktop sizes. Six complete 50-question flows covered Back/Next, refresh/resume, unknown answers, readable results and mocked save failure/retry/success. These tests did not create production records or send emails.
+- Live mobile navigation was checked in both languages after deployment. Physical-device/client review remains open.
+- The user confirmed Gilbert's Outlook report receipt. This supplements provider acceptance and the participant's confirmed receipt; it was not an independent agent inspection of Outlook forwarding settings.
+
 ## Reference Files
 
 Six PDFs from the user-provided `Enrique Feedback for Gilbert` folder: Design System V1-1, Home V2, About V1, Services V1, Self-Assessment V1 and Self-Assessment Modal.
 
-The design refresh has been pushed and deployed. The delivery-check limitations above remain in effect.
+The November 12 design refresh was pushed and deployed. Publication of the November 19 document corrections is approved; production verification remains pending. The delivery-check limitations above remain in effect.

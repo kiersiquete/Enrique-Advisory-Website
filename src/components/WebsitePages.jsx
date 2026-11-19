@@ -18,13 +18,12 @@ const pagePaths = {
   services: "/services",
   "assessment-home": "/diagnostic",
 };
-const experienceValues = ["15+", "12+", "8+", "6+", "5+", "1"];
+const experienceValues = [15, 12, 8, 6, 5, 5];
 const credentials = [
   { logo: "ffi", name: "Family Firm Institute" },
   { logo: "imd", name: "IMD Business School" },
   { logo: "denver", name: "University of Denver" },
-  { logo: "icf", name: "International Coaching Federation" },
-  { logo: "ipec", name: "Institute for Professional Excellence in Coaching" },
+  { logo: "ipec", name: "iPEC" },
   { logo: "denver", name: "University of Denver" },
 ];
 
@@ -136,19 +135,21 @@ export function SiteHeader({
           {copy.nav[screen]}
         </PageLink>
       ))}
-      <PageLink
-        className={mobile ? "site-button" : undefined}
-        screen="assessment-home"
-        language={language}
-        aria-current={assessmentActive ? "page" : undefined}
-        onNavigate={(next) => {
-          setMenuOpen(false);
-          onNavigate(next);
-        }}
-      >
-        {copy.nav.assessment}
-        {mobile && <ArrowRight size={16} aria-hidden="true" />}
-      </PageLink>
+      {mobile && (
+        <PageLink
+          className="site-button"
+          screen="assessment-home"
+          language={language}
+          aria-current={assessmentActive ? "page" : undefined}
+          onNavigate={(next) => {
+            setMenuOpen(false);
+            onNavigate(next);
+          }}
+        >
+          {copy.nav.assessment}
+          <ArrowRight size={16} aria-hidden="true" />
+        </PageLink>
+      )}
     </nav>
   );
   return (
@@ -178,7 +179,8 @@ export function SiteHeader({
             screen="assessment-home"
             language={language}
             onNavigate={onNavigate}
-            className={`site-button header-assessment ${assessmentActive ? "" : "site-button-teal"}`}
+            className="site-button header-assessment"
+            aria-current={assessmentActive ? "page" : undefined}
           >
             {text.start}
           </PageLink>
@@ -261,9 +263,11 @@ function Experience({ language, about = false }) {
         </div>
         <div className="experience-grid">
           {experienceValues.map((value, index) => (
-            <div className="experience-stat" key={value}>
+            <div className="experience-stat" key={text.experience[index]}>
               <p className="experience-value">
-                {value} {index === 5 ? text.year : text.years}
+                {language === "es"
+                  ? `Más de ${value} años`
+                  : `${value}+ ${text.years}`}
               </p>
               <p>{text.experience[index]}</p>
             </div>
@@ -285,7 +289,7 @@ function Credentials({ language, expanded = false }) {
         <div
           className={`credential-grid ${expanded ? "credential-grid-expanded" : ""}`}
         >
-          {(expanded ? [2, 0, 1, 3, 4, 5] : [0, 1, 2, 3]).map((index) => (
+          {(expanded ? [2, 0, 1, 3, 4] : [0, 1, 2, 3]).map((index) => (
             <div className="credential" key={index}>
               <div className="credential-logo">
                 <img
@@ -400,10 +404,10 @@ export function HomePage({ copy, language, onNavigate }) {
           </div>
           <img
             className="assessment-photo"
-            src="/brand/advisory-meeting-vlada-karpovich-7433856.jpg"
+            src="/brand/gilbert-consultation-landscape.webp"
             alt={text.assessmentImageAlt}
-            width="1125"
-            height="750"
+            width="1500"
+            height="1000"
             loading="lazy"
           />
         </div>
@@ -414,10 +418,10 @@ export function HomePage({ copy, language, onNavigate }) {
             <p className="site-eyebrow">{text.servicesLabel}</p>
             <h2>{text.servicesTitle}</h2>
             <img
-              src="/family-advisory-conversation.jpg"
+              src="/brand/gilbert-consultation-portrait.webp"
               alt={text.advisoryImageAlt}
-              width="600"
-              height="760"
+              width="768"
+              height="1376"
               loading="lazy"
             />
           </div>
@@ -496,7 +500,7 @@ export function AboutPage({ copy, language, onNavigate }) {
         <div className="site-container site-two-column about-assessment">
           <div>
             <p className="site-eyebrow">{text.assessmentLabel}</p>
-            <h2>{text.aboutAssessmentTitle}</h2>
+            <h2>{text.assessmentTitle}</h2>
             <p className="section-description">
               {copy.about.testimonialsSubtitle}
             </p>
@@ -566,10 +570,23 @@ export function ServicesPage({ copy, language, onNavigate }) {
       </div>
       <section className="site-band site-blue-band centered">
         <div className="site-container callout">
-          <p className="site-eyebrow">{text.assessmentLabel}</p>
+          <p className="site-eyebrow">{text.servicesLabel}</p>
           <h2>{copy.services.ctaTitle}</h2>
           <p>{copy.services.ctaBody}</p>
-          <Actions copy={copy} language={language} onNavigate={onNavigate} />
+          <div className="site-actions site-action-block">
+            <a href={`mailto:${copy.contactEmail}`} className="site-button">
+              {text.talk}
+              <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <PageLink
+              screen="assessment-home"
+              language={language}
+              onNavigate={onNavigate}
+              className="site-button site-button-outline"
+            >
+              {text.assess}
+            </PageLink>
+          </div>
         </div>
       </section>
     </div>
@@ -583,10 +600,7 @@ export function AssessmentLanding({ copy, language, onStart }) {
       <section className="site-hero text-hero assessment-hero">
         <div className="site-container">
           <p className="site-eyebrow">{text.landingLabel}</p>
-          <h1>
-            {text.landingTitleLead}
-            <span>{text.landingTitle}</span>
-          </h1>
+          <h1>{text.assessmentTitle}</h1>
           <p className="hero-description">
             {text.landingBody} <strong>{text.landingCaveat}</strong>
           </p>

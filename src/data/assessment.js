@@ -781,7 +781,7 @@ export const COPY = {
         {
           title: "How Business Decisions Are Made",
           body:
-            "Clarify the roles of the family, owners, board and management so everyone understands who decides what."
+            "Clarify how the family works together, who should be involved and how important family and ownership decisions are made."
         },
         {
           title: "Next-Generation Roles",
@@ -957,9 +957,9 @@ export const COPY = {
     },
     services: {
       label: "Services",
-      title: "The right support depends on the decision your family needs to make",
+      title: "The Right Support Depends On Where Your Family Is Today",
       intro:
-        "Some families need help with one important decision. Others need ongoing support as roles, ownership or leadership change.",
+        "Some families need help with one important decision. Others need ongoing support through a transition, changing responsibilities or a new stage of ownership.",
       promiseTitle: "Support shaped around the decision in front of the family",
       promiseBody:
         "Families rarely need more complexity. They need the right people in the right conversation, with enough structure to make a decision and move forward. Gilbert starts by understanding how the family works today and which conversation has become difficult to have.",
@@ -967,10 +967,10 @@ export const COPY = {
       previewTitle: "Four ways to work with Gilbert",
       previewBody:
         "Support can take the form of a focused project, board guidance, executive coaching, or a private 1:1 conversation depending on what the family needs to decide.",
-      previewCta: "Explore services",
-      forLabel: "Who it is for",
-      helpsLabel: "What Gilbert helps with",
-      outcomeLabel: "Likely outcome",
+      previewCta: "Explore Services",
+      forLabel: "Who It Is For",
+      helpsLabel: "What Gilbert Helps With",
+      outcomeLabel: "What You Can Expect",
       items: [
         {
           title: "Consulting projects",
@@ -989,9 +989,9 @@ export const COPY = {
           summary:
             "Support for family enterprises creating a board, strengthening an existing board, or seeking an independent contribution at board or committee level.",
           forWhom:
-            "Family-owned businesses creating a board for the first time, established family enterprises strengthening how the board works, and organisations seeking an independent non-executive board or committee member.",
+            "Family-owned businesses creating a board for the first time, established family enterprises strengthening how the board works, and organisations seeking an independent board director or committee member.",
           helpsWith:
-            "Clarifying the board’s purpose, responsibilities and ways of working; agreeing on who decides what; identifying the right mix of family and independent directors; and contributing directly as a non-executive board or committee member when appropriate.",
+            "Clarifying the board’s purpose, responsibilities and ways of working; agreeing on who decides what; identifying the right mix of family and independent directors; and contributing directly as an independent board director or committee member when appropriate.",
           outcome:
             "A more effective board with clearer responsibilities, stronger decision-making and an independent perspective that understands both the business and the family context."
         },
@@ -1018,9 +1018,9 @@ export const COPY = {
             "A clearer personal position, a more considered next move, and a better chance that the conversation happens with structure instead of impulse."
         }
       ],
-      ctaTitle: "Start with the decision that needs attention now",
+      ctaTitle: "Start With A Conversation",
       ctaBody:
-        "Some families begin with the self-assessment. Others begin with a conversation about a specific transition, role or decision.",
+        "You do not need to have everything clearly defined. We can begin by understanding what your family is facing and what kind of support may be most useful.",
       diagnosticCta: "Start a conversation",
       aboutCta: "Begin the Self-Assessment"
     },
@@ -1065,24 +1065,24 @@ export const COPY = {
         "Most families already know how to run the business. The harder part is agreeing on ownership, roles, expectations and the conversations that shape the future. Those questions are normal, but postponing them can make later decisions much harder.",
       contextItems: [
         {
-          title: "Credibility across generations",
+          title: "Bridging Generations",
           body:
-            "Gilbert can relate to senior generations protecting continuity and to next-generation members trying to find a responsible role."
+            "Gilbert understands senior generations working to protect continuity and next-generation family members trying to find a meaningful path forward."
         },
         {
-          title: "Practical, not theoretical",
+          title: "Practical, Not Theoretical",
           body:
             "He knows the difference between formal structures that exist on paper and ways of working that families actually trust and use."
         },
         {
-          title: "A structured space for difficult conversations",
+          title: "A Structured Space For Difficult Conversations",
           body:
             "He helps families slow the conversation down, separate the issues, and keep sensitive topics specific enough to move forward."
         },
         {
-          title: "Trust and discretion from the outset",
+          title: "Confidentiality Throughout",
           body:
-            "He handles sensitive conversations with care and makes expectations about privacy clear from the beginning."
+            "Sensitive conversations and information are handled with care, trust and discretion at every stage."
         }
       ],
       familyExperienceTitle: "Family Enterprise Experience",
@@ -1105,7 +1105,7 @@ export const COPY = {
         "Certificate in Family Business Advising — Family Firm Institute",
         "Certificate in Family Wealth Advising — Family Firm Institute",
         "Certified Professional Coach — iPEC",
-        "Board Director Certification — IMD"
+        "Board Director Diploma · IMD"
       ],
       industryTitle: "Industry Engagement",
       industryItems: [
@@ -1416,11 +1416,11 @@ export const COPY = {
       body: "Your role helps Gilbert read the results in the right context.",
       privacyReassurance:
         "When you save and request your report, your profile, answers and results are automatically shared with Gilbert to prepare for a useful conversation. Requesting contact is optional and separate from sharing your results. Your answers are not published or shared with other family members.",
-      modeSectionLabel: "Before the Self-Assessment",
+      modeSectionLabel: "Before The Self-Assessment",
       formLabel: "Before the questions",
       formTitle: "Help us read your result in context",
       formNote: "This profile stays connected to your result and prepares the comparison flow.",
-      contextTitle: "Why this comes first",
+      contextTitle: "Why This Comes First",
       contextBody:
         "A person's role, generation, and access to information shape what they can see. This context makes the self-assessment easier to interpret.",
       nextTitle: "What happens next",
@@ -1429,14 +1429,14 @@ export const COPY = {
         "Answer the self-assessment across the eight practical areas",
         "Receive a result showing strengths, areas for clarity, and suggested next steps"
       ],
-      includesTitle: "Your result includes",
+      includesTitle: "Your Result Includes",
       includes: [
         "A clear picture of where things stand today",
         "Topic-by-topic scores",
         "Summary report request",
         "Comparison-ready structure"
       ],
-      privacyTitle: "Profile use",
+      privacyTitle: "Profile Use",
       privacyNote:
         "Comparison views identify people by role, not by individual question-by-question responses.",
       name: "Name",
@@ -1644,7 +1644,7 @@ export const COPY = {
       }
     },
     home: {
-      title: "Gilbert Devlyn Asesoría para Familias Empresarias",
+      title: "Gilbert Devlyn Asesoría Para Familias Empresarias",
       subtitle:
         "Ayudo a familias empresarias a tomar decisiones importantes sobre propiedad, sucesión y el papel de las nuevas generaciones, antes de que la falta de claridad genere tensión o conflicto.",
       body:
@@ -1704,7 +1704,7 @@ export const COPY = {
         {
           title: "Cómo se toman las decisiones del negocio",
           body:
-            "Aclarar las responsabilidades de la familia, los propietarios, el consejo y la dirección para que todos entiendan quién decide qué."
+            "Aclarar cómo trabaja la familia, quién debe participar y cómo se toman las decisiones importantes sobre la familia y la propiedad."
         },
         {
           title: "El papel de las nuevas generaciones",
@@ -1880,9 +1880,9 @@ export const COPY = {
     },
     services: {
       label: "Servicios",
-      title: "El tipo de apoyo depende de la decisión que tu familia necesita tomar",
+      title: "El Apoyo Adecuado Depende Del Momento Que Vive Tu Familia",
       intro:
-        "Algunas familias necesitan apoyo para tomar una decisión específica. Otras requieren acompañamiento continuo mientras cambian las responsabilidades, la propiedad o el liderazgo.",
+        "Algunas familias necesitan apoyo para una decisión importante. Otras requieren acompañamiento durante una transición, un cambio de responsabilidades o una nueva etapa como propietarios.",
       promiseTitle: "Apoyo diseñado alrededor de la decisión que la familia tiene enfrente",
       promiseBody:
         "Las familias rara vez necesitan más complejidad. Necesitan a las personas adecuadas en la conversación correcta, con suficiente estructura para tomar una decisión y avanzar. Gilbert comienza por entender cómo trabaja la familia hoy y qué conversación se ha vuelto difícil de tener.",
@@ -1890,10 +1890,10 @@ export const COPY = {
       previewTitle: "Cuatro formas de trabajar con Gilbert",
       previewBody:
         "El apoyo puede tomar la forma de un proyecto concreto, orientación para el consejo, coaching ejecutivo o una conversación privada 1:1, según lo que la familia necesite decidir.",
-      previewCta: "Explorar servicios",
-      forLabel: "Para quién es",
-      helpsLabel: "En qué ayuda Gilbert",
-      outcomeLabel: "Resultado probable",
+      previewCta: "Explorar Servicios",
+      forLabel: "Para Quién Es",
+      helpsLabel: "En Qué Ayuda Gilbert",
+      outcomeLabel: "Qué Puedes Esperar",
       items: [
         {
           title: "Proyectos de consultoría",
@@ -1947,9 +1947,9 @@ export const COPY = {
             "Una postura personal más clara, un siguiente paso mejor considerado y mayores posibilidades de abordar la conversación de forma estructurada, en lugar de actuar por impulso."
         }
       ],
-      ctaTitle: "Empieza por la decisión que hoy necesita mayor claridad",
+      ctaTitle: "Empecemos Con Una Conversación",
       ctaBody:
-        "Algunas familias comienzan con la Autoevaluación. Otras prefieren una conversación sobre una transición, una responsabilidad o una decisión específica.",
+        "No necesitas tener todo perfectamente definido. Podemos comenzar por entender qué está viviendo tu familia y qué tipo de apoyo podría resultar más útil.",
       diagnosticCta: "Iniciar una conversación",
       aboutCta: "Comenzar la Autoevaluación"
     },
@@ -1993,24 +1993,24 @@ export const COPY = {
         "La mayoría de las familias empresarias sabe cómo operar el negocio. Lo más difícil suele ser ponerse de acuerdo sobre la propiedad, las responsabilidades, las expectativas y las conversaciones que definirán el futuro. Estas preguntas son normales, pero posponerlas puede hacer que las decisiones futuras resulten mucho más difíciles.",
       contextItems: [
         {
-          title: "Credibilidad entre generaciones",
+          title: "Un Puente Entre Generaciones",
           body:
-            "Gilbert entiende tanto a las generaciones mayores que buscan proteger la continuidad como a las nuevas generaciones que quieren encontrar su lugar y asumir mayores responsabilidades."
+            "Gilbert entiende tanto a las generaciones mayores que buscan dar continuidad a lo construido como a las nuevas generaciones que intentan encontrar una forma significativa de participar."
         },
         {
-          title: "Práctico, no teórico",
+          title: "Práctico, No Teórico",
           body:
             "Conoce la diferencia entre las estructuras formales que existen en papel y las formas de trabajar que la familia realmente usa y en las que confía."
         },
         {
-          title: "Un espacio estructurado para conversaciones difíciles",
+          title: "Un Espacio Estructurado Para Conversaciones Difíciles",
           body:
             "Ayuda a hacer una pausa, separar los distintos temas y abordar los asuntos sensibles de forma suficientemente concreta para poder avanzar."
         },
         {
-          title: "Discreción desde el inicio",
+          title: "Confidencialidad En Todo Momento",
           body:
-            "Aborda las conversaciones sensibles con cuidado y establece reglas claras de confidencialidad desde el inicio."
+            "Las conversaciones sensibles y la información privada se tratan con cuidado, confianza y discreción durante todo el proceso."
         }
       ],
       familyExperienceTitle: "Experiencia en una familia empresaria",
@@ -2343,11 +2343,11 @@ export const COPY = {
       body: "Tu relación con la empresa familiar ayuda a Gilbert a leer los resultados en el contexto correcto.",
       privacyReassurance:
         "Al solicitar tu reporte, tu perfil, tus respuestas y tus resultados se comparten de forma confidencial con Gilbert. Esta información se utiliza únicamente para preparar una conversación más enfocada. Compartir tus resultados no te obliga a continuar con una conversación. Tú decides por separado si quieres que Gilbert te contacte.",
-      modeSectionLabel: "Antes de la Autoevaluación",
+      modeSectionLabel: "Antes De La Autoevaluación",
       formLabel: "Antes de las preguntas",
       formTitle: "Ayúdanos a leer tu resultado en contexto",
       formNote: "Este perfil queda conectado a tu resultado y prepara el flujo de comparación.",
-      contextTitle: "Por qué esto va primero",
+      contextTitle: "Por Qué Esto Va Primero",
       contextBody:
         "La relación con la empresa familiar, la generación y el acceso a información influyen en lo que cada persona puede ver. Este contexto hace que la Autoevaluación sea más fácil de interpretar.",
       nextTitle: "Qué sigue",
@@ -2356,14 +2356,14 @@ export const COPY = {
         "Responde la autoevaluación en las ocho áreas prácticas",
         "Recibe un resultado con fortalezas, áreas de claridad y siguientes pasos sugeridos"
       ],
-      includesTitle: "Tu resultado incluye",
+      includesTitle: "Tu Resultado Incluye",
       includes: [
         "Una imagen clara de dónde están las cosas hoy",
         "Puntajes por tema",
         "Solicitud de reporte resumen",
         "Estructura lista para comparación"
       ],
-      privacyTitle: "Uso del perfil",
+      privacyTitle: "Uso Del Perfil",
       privacyNote:
         "Las comparaciones identifican a las personas por su relación con la empresa y su generación, no por sus respuestas individuales pregunta por pregunta.",
       name: "Nombre",

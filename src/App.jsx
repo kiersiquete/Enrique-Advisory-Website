@@ -2079,9 +2079,13 @@ function AssessmentProfileIntake({
               {intake.completeMessage}
             </p>
           )}
-          <div className="space-y-2">
-            <p className="text-sm text-ink/70">{intake.requiredNote}</p>
-            <p className="text-sm leading-6 text-ink/60">
+          <p className="profile-required-note text-ink/70">{intake.requiredNote}</p>
+          <div className="profile-submit">
+            <button type="submit" className="site-button">
+              {website.begin}
+              <ArrowRight aria-hidden="true" size={18} />
+            </button>
+            <p className="profile-consent text-ink/60">
               {intake.privacyAgreement}{" "}
               <button
                 type="button"
@@ -2093,10 +2097,6 @@ function AssessmentProfileIntake({
               .
             </p>
           </div>
-          <button type="submit" className="site-button">
-            {website.begin}
-            <ArrowRight aria-hidden="true" size={18} />
-          </button>
         </div>
       </form>
     </div>

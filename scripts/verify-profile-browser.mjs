@@ -33,7 +33,7 @@ try {
       });
       await page.goto(`${baseUrl}/diagnostic?lang=${language}`);
       const start =
-        language === "en" ? "Start Self-Assessment" : "Iniciar autoevaluación";
+        language === "en" ? "Start Self-Assessment" : "Iniciar Autoevaluación";
       const consent =
         language === "en"
           ? "I understand and agree - begin"
@@ -60,6 +60,14 @@ try {
       assert.ok(
         (await details.locator(".profile-result-includes li").count()) > 0,
       );
+      for (const selector of [".assessment-steps", ".profile-result-includes li", ".profile-use"]) {
+        assert.equal(await dialog.locator(selector).first().evaluate(el => getComputedStyle(el).borderTopStyle), "solid", `${selector} has its own outline`);
+      }
+      const submitBounds = await dialog.locator('button[type="submit"]').boundingBox();
+      const consentBounds = await dialog.locator(".profile-consent").boundingBox();
+      assert.ok(consentBounds.y >= submitBounds.y + submitBounds.height, "privacy disclaimer sits below the primary action");
+      await dialog.locator(".profile-intake-info").screenshot({ path: `${output}/profile-explanation-${language}-${width}.png` });
+      await dialog.locator(".profile-form-actions").screenshot({ path: `${output}/profile-actions-${language}-${width}.png` });
       await dialog
         .locator('input[autocomplete="name"]')
         .fill("UI verification");

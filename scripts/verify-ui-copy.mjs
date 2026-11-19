@@ -55,18 +55,24 @@ for (const language of ["en", "es"]) {
   assert.equal(website.serviceTitles.length, COPY[language].services.items.length);
   assert.equal(website.servicePreviewTitles.length, website.serviceTitles.length);
   assert.equal(website.experience.length, 6);
-  assert.equal(website.qualifications.length, 6);
+  assert.equal(website.qualifications.length, 5);
+  assert.equal(website.qualifications[1], "Board Director Diploma");
+  assert.equal(website.qualifications[3], "Certified Professional Coach");
+  assert.ok(COPY[language].about.educationItems.includes("Board Director Diploma · IMD"));
+  assert.doesNotMatch(website.experience[1], /C-Suite/i);
+  assert.equal(website.serviceHeroTitle, COPY[language].services.title);
   assert.equal(website.steps.length, 3);
   assert.equal(website.journey.length, 3);
   for (const value of Object.values(website)) assert.ok(value?.length, `empty ${language} website copy`);
   assert.notEqual(COPY[language].services.items[1].summary, COPY[language].services.items[3].summary, "1:1 advisory must not duplicate board services");
 }
-for (const asset of ["portrait-home", "portrait-about", "wordmark", "wordmark-white", "ffi", "imd", "denver", "icf", "ipec", ...Array.from({ length: 6 }, (_, i) => `focus-${i + 1}`), ...Array.from({ length: 4 }, (_, i) => `service-${i + 1}`)]) {
+for (const asset of ["portrait-home", "portrait-about", "wordmark", "wordmark-white", "ffi", "imd", "denver", "ipec", "gilbert-consultation-portrait", "gilbert-consultation-landscape", ...Array.from({ length: 6 }, (_, i) => `focus-${i + 1}`), ...Array.from({ length: 4 }, (_, i) => `service-${i + 1}`)]) {
   assert.ok(existsSync(`public/brand/${asset}.webp`), `missing design asset: ${asset}`);
 }
 const websiteSource = readFileSync("src/components/WebsitePages.jsx", "utf8");
-assert.ok(existsSync("public/brand/advisory-meeting-vlada-karpovich-7433856.jpg"), "missing licensed assessment photograph");
-assert.match(websiteSource, /advisory-meeting-vlada-karpovich-7433856\.jpg/, "Home must use the selected real photograph");
+assert.match(websiteSource, /gilbert-consultation-landscape\.webp/, "Home uses the newly approved client-supplied image");
+assert.match(websiteSource, /gilbert-consultation-portrait\.webp/, "Services preview uses the newly approved client-supplied image");
+assert.doesNotMatch(websiteSource, /logo: "icf"/, "do not claim a direct ICF credential");
 assert.doesNotMatch(websiteSource, /family-governance-roundtable\.png/, "Home must not reference the replaced AI-generated image");
 assert.doesNotMatch(websiteSource, /555.?123|123.?4567|Family Business.*Fellow/, "do not publish placeholder phone numbers or unconfirmed qualifications");
 assert.match(websiteSource, /FULL_QUESTIONS\[language\]\.length/, "question count must come from the assessment data");

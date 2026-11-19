@@ -92,6 +92,27 @@ try {
         await page.goto(`${baseUrl}${path}`);
         await page.evaluate(() => document.fonts.ready);
         await loadImages(page);
+        if (["home", "about", "services", "assessment"].includes(name)) {
+          assert.match(await page.locator(".site-hero").evaluate(el => getComputedStyle(el).backgroundImage), /linear-gradient/, `${name}: restored header gradient`);
+          assert.equal(await page.locator('.desktop-navigation a[href^="/diagnostic"]').count(), 0, "no duplicate plain assessment link");
+          const tagline = await page.locator(".site-header .site-brand span").boundingBox();
+          const logo = await page.locator(".site-header .site-brand img").boundingBox();
+          assert.ok(Math.abs(tagline.width - logo.width) < 1, "tagline spans the wordmark width");
+          assert.ok(await page.locator(".site-brand span").first().evaluate(el => parseFloat(getComputedStyle(el).fontSize) >= 10), "tagline is legible on narrow phones");
+        }
+        if (name === "home" || name === "about") {
+          assert.equal(await page.locator('.credential img[src*="icf"]').count(), 0, "do not imply an ICF credential");
+          await page.getByRole("heading", { name: "iPEC", exact: true }).waitFor();
+          assert.equal(await page.locator(".experience-value").last().innerText(), language === "en" ? "5+ Years" : "Más de 5 años");
+        }
+        if (name === "home" && [320, 390, 1440].includes(width)) {
+          await page.locator(".home-assessment-grid").screenshot({ path: `${output}/consultation-${suffix}.png` });
+          await page.locator(".services-preview").screenshot({ path: `${output}/services-preview-${suffix}.png` });
+          await page.evaluate(() => scrollTo(0, 0));
+        }
+        if (["home", "about", "services", "assessment"].includes(name) && width === 1440) {
+          await page.screenshot({ path: `${output}/viewport-${name}-${suffix}.png` });
+        }
         if (name === "results") {
           await page.locator(".recharts-radar-polygon").waitFor();
           const plot = await page.locator(".recharts-polar-grid").boundingBox();
@@ -134,14 +155,16 @@ try {
       await page.goto(`${baseUrl}${routes.home}`);
       if (width < 960) await page.locator(".site-menu-toggle").click();
       const navigation = page.locator(width < 960 ? "#mobile-navigation" : ".desktop-navigation");
-      const assessmentLink = navigation.getByRole("link", { name: copy.nav.assessment, exact: true });
+      const assessmentLink = width < 960
+        ? navigation.getByRole("link", { name: copy.nav.assessment, exact: true })
+        : page.locator(".header-assessment");
       assert.equal(await assessmentLink.count(), 1, "one self-assessment navigation link");
       assert.equal(await navigation.locator('a[href^="mailto:"]').count(), 0, "navigation opens pages, not an email app");
       assert.equal(await assessmentLink.getAttribute("href"), routes.assessment);
       await assessmentLink.click();
       assert.equal(new URL(page.url()).pathname, "/diagnostic");
       assert.equal(new URL(page.url()).searchParams.get("lang"), language);
-      assert.equal(await page.locator('.desktop-navigation a[href^="/diagnostic"]').getAttribute("aria-current"), "page");
+      assert.equal(await page.locator('.header-assessment').getAttribute("aria-current"), "page");
       if (width < 960) assert.equal(await page.locator("#mobile-navigation").count(), 0);
       await page.getByRole("button", { name: website.begin, exact: true }).first().waitFor();
 
