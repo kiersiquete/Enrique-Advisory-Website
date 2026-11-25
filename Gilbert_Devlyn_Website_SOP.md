@@ -770,7 +770,20 @@ Additional source: Gilbert Rev3 written checklist and identity exploration image
   - Terminology notes: retain Self-Assessment/Autoevaluacion, distinguish non-executive experience from independent board service, use Board Director Diploma for IMD, align meanings in English/Spanish and distinguish business families from their companies.
 - [x] Verify the correction revision locally on phones and desktop.
   - Automated backend/build tests and responsive checks cover both languages, eight viewport sizes, six full assessments, results, resume, simulated save/retry, and profile validation/privacy/focus. No live emails or database writes were performed.
-- [ ] Confirm the November 19 deployment and review the corrections with Gilbert/Enrique on a physical phone. The user approved publication on November 19; live deployment verification and physical-device review remain pending.
+- [ ] Confirm the November 19 deployment and review the corrections with Gilbert/Enrique on a physical phone. The document corrections were pushed as `233162d`; live deployment verification and physical-device review remain pending.
+- [x] Review and polish all phone layouts after the document-correction push (November 19).
+  - Full-width phone actions, more compact Services/assessment hero titles, two-column footer navigation, and a non-sticky header on short landscape screens.
+  - About now shows the heading, correctly framed portrait, then the complete biography on phones; desktop order and approved copy are preserved.
+  - Full-screen phone profile form with safe-area spacing and 44px close, disclosure, country-option and privacy-link targets. Verified country search, validation and privacy access at a reduced 430px viewport height.
+  - Assessment progress/context is more compact, duplicate topic headings and desktop keyboard tips are hidden on phones, and selected answers use a high-contrast teal background. All answers and descriptions remain available.
+  - Phone results show the overall score once; the radar chart, topic results, unknown-answer explanations and report actions remain unchanged.
+  - Verified both languages across 11 viewport sizes, all seven page/result/invitation/comparison fixtures, six complete assessments, saved-progress resume, simulated save/retry, profile focus/validation/privacy, and automated backend/build checks. No production writes or emails were sent.
+- [x] Prepare the phone-polish revision for publication with the user-approved draft video preview (November 26). Physical iPhone/Android checks remain outstanding.
+- [x] Add the Frame.io draft videos to Home, About, Services and the self-assessment introduction in both languages.
+  - Home: when families seek support; About: who Gilbert is; Services: working with Gilbert. The assessment reuses the Services video starting at 46 seconds in English and 59 seconds in Spanish.
+  - Native controls, inline phone playback, 16:9 framing, static posters and no autoplay or video preloading. The six supplied 720p review copies are unchanged.
+  - User authorized publishing these drafts for Enrique to review on November 26. Public video assets replace the initial development-only preview.
+- [ ] Review the published draft placements with Enrique and check playback on physical iPhone/Android devices. Final video editing and approval are separate from this layout preview.
 
 - [x] Organize the Gilbert Devlyn project documents and local work (November 14).
   - Created the clearly named `Gilbert Devlyn Website` collection under `E:\Client Github repos\KIER Projects`, with current code, document indexes, all six November PDFs, meeting/review notes and selected QA evidence.

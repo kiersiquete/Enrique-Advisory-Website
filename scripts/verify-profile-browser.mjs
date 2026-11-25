@@ -111,6 +111,15 @@ try {
         path: `${output}/phone-focus-${language}-${width}.png`,
       });
 
+      if (width < 640) {
+        await page.setViewportSize({ width, height: 430 });
+        await phone.scrollIntoViewIfNeeded();
+        const bounds = await dialog.boundingBox();
+        assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= 431, "profile resizes to a keyboard-height viewport");
+        assert.ok((await dialog.locator(".profile-dialog-close").boundingBox()).height >= 44, "close remains a full touch target");
+        assert.ok((await dialog.locator(".profile-consent button").boundingBox()).height >= 44, "privacy link is easy to tap");
+      }
+
       const country = dialog.locator(".profile-phone-country");
       await country.click();
       const menu = dialog.locator("#profile-phone-countries");
@@ -126,6 +135,12 @@ try {
         bounds.x >= 0 && bounds.x + bounds.width <= width,
         "phone country menu must fit the viewport",
       );
+      if (width < 640) {
+        const searchBounds = await menu.locator("input").boundingBox();
+        const toolbar = await dialog.locator(".profile-dialog-toolbar").boundingBox();
+        assert.ok(searchBounds.y >= toolbar.y + toolbar.height && searchBounds.y + searchBounds.height <= 430, "country search remains visible in the reduced viewport");
+        await page.screenshot({ path: `${output}/keyboard-country-${language}-${width}.png` });
+      }
       await page.keyboard.press("Escape");
       assert.equal(
         await dialog.isVisible(),

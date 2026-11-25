@@ -28,7 +28,7 @@ The single task list is section 23 of `Gilbert_Devlyn_Website_SOP.md`. This docu
 
 ## November 19 Document Corrections
 
-Sources: [Gilbert Devlyn - Live version feedback](https://docs.google.com/document/d/1pB-DoiXkK-Yj-vQUOWPbtzAViNSFpv70EWYyUOZ7kTo/edit) and the supplied `correcciones.docx`. Both are implemented and locally verified. The user approved publication on November 19; live deployment verification remains pending.
+Sources: [Gilbert Devlyn - Live version feedback](https://docs.google.com/document/d/1pB-DoiXkK-Yj-vQUOWPbtzAViNSFpv70EWYyUOZ7kTo/edit) and the supplied `correcciones.docx`. Both are implemented and locally verified, then pushed as `233162d` on November 19. Live deployment verification remains pending.
 
 - All seven visual feedback points: full-width readable tagline; consistent headline/button capitalization; no duplicate desktop assessment link; restored gradients; modal intro divider, outlined steps and result chips; outlined profile-use block and separated actions/consent; approved replacement consultation images.
 - All thirteen distinct bilingual copy changes: 5+ years of committee experience; 12+ years operational/executive leadership; iPEC coaching credential; Family Council & Family Agreements; a consistent non-judgmental assessment introduction; revised About headline; Bridging Generations; Confidentiality Throughout; footer description; Services headline; Services introduction; What You Can Expect; Start With A Conversation closing copy.
@@ -37,6 +37,27 @@ Sources: [Gilbert Devlyn - Live version feedback](https://docs.google.com/docume
 - The service closing action opens a conversation by email, with assessment secondary. It does not claim to book a calendar appointment.
 - Regression coverage: `npm run verify`; eight English/Spanish viewport pairs from 320px through 1440px, including landscape phones; six full 50-question journeys; results charts; refresh/resume; mocked save/retry; eight profile validation/focus/privacy checks. Tests block live writes and email sends. Screenshots are under `output/mobile` and `output/website-review`.
 - React Doctor's changed-files scan reported no issues; its remote score endpoint was unavailable. The existing build chunk-size warning remains. Physical iPhone/Android and production delivery were not retested by this revision.
+
+## Phone Polish Follow-up - November 19
+
+- Separate revision after `233162d`, included in the user-approved November 26 publication bundle. Approved bilingual copy, scoring, persistence, email and report-generation logic are unchanged.
+- Phone calls to action fill their row; long interior hero headings use a smaller fixed type size; footer navigation uses two columns. On short landscape screens the header scrolls away rather than occupying the reading area.
+- The phone About page presents its heading and portrait before the biography, with corrected crop positioning. Desktop presentation remains unchanged.
+- The phone profile dialog uses the full viewport with safe-area padding; close, disclosure, country options and privacy links have 44px touch targets. Reduced-height viewport checks exercise country search, invalid inputs, privacy return and focus containment.
+- Questions have a more compact progress header and introduction, without repeating the topic name or showing desktop keyboard tips. Selected numeric answers use dark teal with light text; unselected labels also have stronger contrast.
+- Phone results omit the duplicate decorative score ring and use a smaller stage heading. Scores, charts, topic details, unknown-answer reporting and report actions retain their behavior.
+- `verify-mobile-browser.mjs` passes both languages at 320, 360, 375, 390, 430, 568, 768, 844, 1024, 1280 and 1440px, including landscape phones. Seven route fixtures, all image loads, overflow, six complete 50-question flows, resume, and simulated report failure/retry/success are covered.
+- `verify-profile-browser.mjs` passes four widths in both languages, including reduced 430px viewport-height checks on phones. Additional About portrait checks/screenshots cover 320, 390 and 430px in both languages. `npm run verify` passes; the pre-existing bundle-size warning remains.
+- React Doctor's changed-files scan reported no issues; its remote numerical score was unavailable.
+- These are browser-emulated checks, not physical-device or live delivery tests. Screenshots are in `output/mobile` and `output/website-review`.
+
+## Draft Video Preview - November 26
+
+- The user approved publishing draft videos from the November 12 Frame.io share for Enrique to review their placement. Video editing and final content approval are outside this preview.
+- Home uses `home-en.mp4` / `home-es.mp4` (when families seek support); About uses `about-en.mp4` / `about-es.mp4` (who Gilbert is); Services uses `services-en.mp4` / `services-es.mp4` (working with Gilbert).
+- The self-assessment introduction uses the Services source starting at 46 seconds in English and 59 seconds in Spanish. No video is added to questions or results.
+- Six unchanged 720p review copies and eight poster images live in `public/videos/drafts/`. Native controls, `playsInline`, no autoplay and `preload="none"` preserve the click-to-play preview behavior. Videos now render in production rather than only on localhost.
+- Local browser checks verified all six sources play, language-specific assessment start times, desktop layout and 320/390px phone layouts. Physical-device playback and final audio/content approval remain separate checks.
 
 ## Verification
 
@@ -81,4 +102,4 @@ Sources: [Gilbert Devlyn - Live version feedback](https://docs.google.com/docume
 
 Six PDFs from the user-provided `Enrique Feedback for Gilbert` folder: Design System V1-1, Home V2, About V1, Services V1, Self-Assessment V1 and Self-Assessment Modal.
 
-The November 12 design refresh was pushed and deployed. Publication of the November 19 document corrections is approved; production verification remains pending. The delivery-check limitations above remain in effect.
+The November 12 design refresh was pushed and deployed. The November 19 document corrections were pushed as `233162d`. The subsequent phone-polish revision and draft videos form the user-approved November 26 publication bundle. The delivery-check limitations above remain in effect.

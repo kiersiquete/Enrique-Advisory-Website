@@ -363,6 +363,36 @@ export function AssessmentSteps({ language }) {
   );
 }
 
+function DraftVideo({ topic, language }) {
+  const titles = {
+    home: { en: "When Families Seek Support", es: "Cuándo Las Familias Buscan Apoyo" },
+    about: { en: "Meet Gilbert", es: "Conoce A Gilbert" },
+    services: { en: "Working With Gilbert", es: "Trabajar Con Gilbert" },
+    assessment: { en: "A Starting Point For Your Family", es: "Un Punto De Partida Para Tu Familia" },
+  };
+  const title = titles[topic][language];
+  const file = topic === "assessment" ? "services" : topic;
+  const start = topic === "assessment" ? `#t=${language === "es" ? 59 : 46}` : "";
+  return (
+    <section className="site-band draft-video-section" aria-labelledby="gilbert-video-title">
+      <div className="site-container draft-video-content">
+        <h2 id="gilbert-video-title">{title}</h2>
+        <video
+          key={`${topic}-${language}`}
+          src={`/videos/drafts/${file}-${language}.mp4${start}`}
+          poster={`/videos/drafts/${topic}-${language}.jpg`}
+          width="1280"
+          height="720"
+          controls
+          playsInline
+          preload="none"
+          aria-label={title}
+        />
+      </div>
+    </section>
+  );
+}
+
 export function HomePage({ copy, language, onNavigate }) {
   const text = WEBSITE_COPY[language];
   return (
@@ -387,6 +417,7 @@ export function HomePage({ copy, language, onNavigate }) {
       </section>
       <Experience language={language} />
       <Credentials language={language} />
+      <DraftVideo topic="home" language={language} />
       <FocusAreas copy={copy} language={language} />
       <section className="site-band site-blue-band">
         <div className="site-container home-assessment-grid">
@@ -465,7 +496,7 @@ export function AboutPage({ copy, language, onNavigate }) {
             alt={text.portraitAlt}
             fetchPriority="high"
           />
-          <div>
+          <div className="about-introduction">
             <p className="site-eyebrow">{text.aboutLabel}</p>
             <h1>{text.aboutTitle}</h1>
             <div className="about-bio">
@@ -476,6 +507,7 @@ export function AboutPage({ copy, language, onNavigate }) {
           </div>
         </div>
       </section>
+      <DraftVideo topic="about" language={language} />
       <section className="site-band">
         <div className="site-container about-context-grid">
           <div>
@@ -536,6 +568,7 @@ export function ServicesPage({ copy, language, onNavigate }) {
           <Actions copy={copy} language={language} onNavigate={onNavigate} />
         </div>
       </section>
+      <DraftVideo topic="services" language={language} />
       <div className="site-container service-details">
         {copy.services.items.map((service, index) => (
           <section
@@ -621,6 +654,7 @@ export function AssessmentLanding({ copy, language, onStart }) {
           ))}
         </div>
       </section>
+      <DraftVideo topic="assessment" language={language} />
       <section className="site-band">
         <div className="site-container assessment-introduction">
           <div>

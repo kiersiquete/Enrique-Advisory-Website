@@ -12,7 +12,7 @@ await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const errors = [];
 const sizes = [
-  [320, 740], [390, 844], [430, 932], [844, 390], [768, 1024], [1024, 900], [1280, 900], [1440, 1000],
+  [320, 740], [360, 800], [375, 812], [390, 844], [430, 932], [568, 320], [844, 390], [768, 1024], [1024, 900], [1280, 900], [1440, 1000],
 ];
 
 async function checkLayout(page, label) {
@@ -92,6 +92,27 @@ try {
         await page.goto(`${baseUrl}${path}`);
         await page.evaluate(() => document.fonts.ready);
         await loadImages(page);
+        if (width < 640 && ["home", "about", "services", "assessment"].includes(name)) {
+          const actionWidths = await page.locator(".site-actions").evaluateAll(groups => groups.flatMap(group =>
+            [...group.children].filter(el => el.matches("a,button")).map(el => ({
+              action: el.getBoundingClientRect().width,
+              group: group.getBoundingClientRect().width,
+            }))));
+          assert.ok(actionWidths.every(({ action, group }) => Math.abs(action - group) <= 1), "phone calls to action fill their row");
+          const footerLinks = await page.locator(".site-footer nav a").all();
+          const firstLink = await footerLinks[0].boundingBox();
+          const secondLink = await footerLinks[1].boundingBox();
+          assert.ok(Math.abs(firstLink.y - secondLink.y) <= 1, "footer navigation uses two compact columns");
+        }
+        if (width < 640 && name === "about") {
+          const portrait = await page.locator(".about-portrait").boundingBox();
+          const title = await page.locator(".about-hero h1").boundingBox();
+          const biography = await page.locator(".about-bio").boundingBox();
+          assert.ok(portrait.y >= title.y + title.height && biography.y >= portrait.y + portrait.height, "phone About shows the portrait between the heading and biography");
+        }
+        if (width < 960 && height <= 500) {
+          assert.equal(await page.locator(".site-header").evaluate(el => getComputedStyle(el).position), "relative", "short landscape screens do not lose space to a sticky header");
+        }
         if (["home", "about", "services", "assessment"].includes(name)) {
           assert.match(await page.locator(".site-hero").evaluate(el => getComputedStyle(el).backgroundImage), /linear-gradient/, `${name}: restored header gradient`);
           assert.equal(await page.locator('.desktop-navigation a[href^="/diagnostic"]').count(), 0, "no duplicate plain assessment link");
@@ -114,6 +135,7 @@ try {
           await page.screenshot({ path: `${output}/viewport-${name}-${suffix}.png` });
         }
         if (name === "results") {
+          assert.equal(await page.locator(".results-score-ring").isVisible(), width >= 640, "phone results show the numeric score only once");
           await page.locator(".recharts-radar-polygon").waitFor();
           const plot = await page.locator(".recharts-polar-grid").boundingBox();
           assert.ok(plot.width >= 160, `radar plot too small: ${plot.width}`);
@@ -180,6 +202,10 @@ try {
         await page.getByRole("button", { name: copy.preAssessmentPrivacy.primaryCta, exact: true }).tap();
         const dialog = page.locator("dialog.profile-dialog");
         await dialog.waitFor({ state: "visible" });
+        if (width < 640) {
+          const bounds = await dialog.boundingBox();
+          assert.ok(bounds.x === 0 && bounds.y === 0 && Math.abs(bounds.width - width) <= 1 && Math.abs(bounds.height - height) <= 1, "profile uses the full phone viewport");
+        }
         await dialog.locator('input[autocomplete="name"]').fill("Mobile QA Test");
         await dialog.locator('input[type="email"]').fill("mobile-qa@example.com");
         await dialog.locator("#profile-phone").fill("55 1234 5678");
@@ -190,6 +216,9 @@ try {
         const flow = page.locator(".assessment-flow");
         await flow.waitFor();
         const actions = flow.locator(".assessment-question-actions");
+        assert.equal(await actions.locator("p").isVisible(), false, "phone assessment does not show desktop keyboard tips");
+        const answerColumns = await flow.locator(".assessment-answers").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+        assert.equal(answerColumns, width < 640 ? 2 : 3, "answers use a readable phone grid");
         const unknownPillar = FULL_QUESTIONS[language].find(question => question.pillarId !== FULL_QUESTIONS[language][0].pillarId).pillarId;
         for (let i = 0; i < FULL_QUESTIONS[language].length; i++) {
           await page.waitForFunction(text => document.querySelector(".assessment-flow h1")?.textContent === text, FULL_QUESTIONS[language][i].text);
@@ -200,6 +229,9 @@ try {
             : flow.locator(".assessment-answers button").nth(i % 6);
           await answer.tap();
           assert.equal(await answer.getAttribute("aria-pressed"), "true");
+          if (i === 0) {
+            assert.equal(await answer.evaluate(el => getComputedStyle(el).backgroundColor), "rgb(41, 85, 96)", "selected answers have an accessible dark background");
+          }
           if (i === 2) {
             await page.reload();
             await page.getByRole("button", { name: copy.resumeAssessment.continueCta, exact: true }).tap();

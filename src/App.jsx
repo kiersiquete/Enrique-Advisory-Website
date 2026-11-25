@@ -2448,7 +2448,7 @@ function AssessmentFlow({
 
         <div className="flex items-start lg:items-center">
           <article className="w-full rounded-xl border border-forest/12 bg-white p-4 shadow-soft sm:p-8 lg:p-10">
-            <div className="mx-auto mb-6 max-w-4xl text-center">
+            <div className="assessment-question-intro mx-auto mb-6 max-w-4xl text-center">
               <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-copper">
                 {pillar.labels[language]}
               </p>
@@ -2470,7 +2470,7 @@ function AssessmentFlow({
                     type="button"
                     className={`flex min-h-[94px] flex-col items-center justify-center rounded-xl border p-3 text-center transition duration-200 focus-visible:ring-2 focus-visible:ring-copper sm:min-h-[118px] ${
                       selected
-                        ? "border-blue bg-blue text-white shadow-soft"
+                        ? "border-forest bg-forest text-white shadow-soft"
                         : "border-forest/14 bg-parchment/55 text-forest hover:-translate-y-0.5 hover:border-copper hover:bg-white"
                     }`}
                     aria-pressed={selected}
@@ -2479,7 +2479,7 @@ function AssessmentFlow({
                     <span className="text-3xl font-semibold leading-none">{score}</span>
                     <span
                       className={`mt-3 text-sm leading-snug ${
-                        selected ? "text-white/82" : "text-ink/64"
+                        selected ? "text-white/90" : "text-ink/80"
                       }`}
                     >
                       {label}
@@ -2649,18 +2649,20 @@ function ResultsScreen({
       </header>
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <section className="rounded-xl bg-forest p-6 text-white shadow-soft sm:p-8 lg:p-10">
+        <section className="results-score-summary rounded-xl bg-forest p-5 text-white shadow-soft sm:p-8 lg:p-10">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-mist">
             {copy.overallScore}
           </p>
           <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-center xl:flex-col xl:items-start">
-            <ScoreRing score={result.overall} />
+            <div className="results-score-ring hidden sm:block" aria-hidden="true">
+              <ScoreRing score={result.overall} />
+            </div>
             <div>
               <div className="font-display text-6xl font-semibold leading-none sm:text-7xl">
                 {roundedScore(result.overall)}
                 <span className="ml-2 text-2xl text-white/46 sm:text-3xl">/ 100</span>
               </div>
-              <h1 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-4xl">
+              <h1 className="mt-4 font-display text-2xl font-semibold leading-tight sm:text-4xl">
                 {stage.level[language]} — {stage.labels[language]}
               </h1>
               <p className="mt-4 max-w-2xl text-base leading-7 text-white/84 sm:text-lg sm:leading-8">

@@ -70,6 +70,20 @@ for (const asset of ["portrait-home", "portrait-about", "wordmark", "wordmark-wh
   assert.ok(existsSync(`public/brand/${asset}.webp`), `missing design asset: ${asset}`);
 }
 const websiteSource = readFileSync("src/components/WebsitePages.jsx", "utf8");
+const draftVideoSource = websiteSource.slice(websiteSource.indexOf("function DraftVideo("), websiteSource.indexOf("export function HomePage("));
+assert.doesNotMatch(draftVideoSource, /import\.meta\.env\.DEV|\/output\//, "approved draft previews must work in production");
+assert.match(draftVideoSource, /preload="none"/, "draft videos must not download before playback");
+assert.match(draftVideoSource, /\bcontrols\b/, "draft videos need playback controls");
+assert.match(draftVideoSource, /\bplaysInline\b/, "phone playback must stay inline");
+assert.doesNotMatch(draftVideoSource, /\bautoPlay\b/, "draft videos must not autoplay");
+for (const topic of ["home", "about", "services", "assessment"]) {
+  assert.ok(websiteSource.includes(`<DraftVideo topic="${topic}" language={language} />`), `missing localized ${topic} video preview`);
+  for (const language of ["en", "es"]) {
+    assert.ok(existsSync(`public/videos/drafts/${topic}-${language}.jpg`), `missing ${topic} ${language} poster`);
+    const video = topic === "assessment" ? "services" : topic;
+    assert.ok(existsSync(`public/videos/drafts/${video}-${language}.mp4`), `missing ${topic} ${language} video`);
+  }
+}
 assert.match(websiteSource, /gilbert-consultation-landscape\.webp/, "Home uses the newly approved client-supplied image");
 assert.match(websiteSource, /gilbert-consultation-portrait\.webp/, "Services preview uses the newly approved client-supplied image");
 assert.doesNotMatch(websiteSource, /logo: "icf"/, "do not claim a direct ICF credential");

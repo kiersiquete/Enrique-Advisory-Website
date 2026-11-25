@@ -108,6 +108,27 @@ button:disabled {
 }
 
 @media (max-width: 639px) {
+  .assessment-flow > header > div:first-child {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+  .assessment-flow > header > div:first-child > div {
+    text-align: right;
+  }
+  .assessment-question-intro > p:first-child {
+    display: none;
+  }
+  .assessment-question-intro > p:nth-child(2) {
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .assessment-question-intro > p:last-child {
+    margin-top: 16px;
+    font-size: 16px;
+  }
   .results-chart .radar-panel {
     width: calc(100% + 32px);
     margin-inline: -16px;
@@ -115,6 +136,12 @@ button:disabled {
   .assessment-results header {
     flex-direction: row;
     flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 959px) {
+  .assessment-question-actions > p {
+    display: none;
   }
 }
 
