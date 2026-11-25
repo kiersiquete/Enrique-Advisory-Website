@@ -739,7 +739,7 @@ Before handing off the website, confirm:
 - English and Spanish content are available.
 - Desktop, tablet, and mobile layouts have no horizontal overflow.
 
-## 23. Project Task List - Updated November 19, 2026
+## 23. Project Task List - Updated November 26, 2026
 
 Use this section as the single source of truth for project work. Add any new task here first so future changes stay tracked carefully.
 
@@ -756,7 +756,7 @@ Additional source: Gilbert Rev3 written checklist and identity exploration image
 | Source | Implemented locally | Remaining review / dependency |
 | --- | --- | --- |
 | Design System V1-1 | Inter, supplied palette, heading/button casing, shared header/footer, full-width logo tagline and restored white-to-sage hero gradients | Final visual sign-off; compact/mobile type is intentionally smaller. |
-| Home V2 | Hero/portrait, corrected experience/credentials, six focus areas, assessment/process, services preview; approved client-supplied consultation images | Final visual sign-off and whether the earlier video request still applies. Image provenance is recorded in `docs/image-credits.md`. |
+| Home V2 | Hero/portrait, corrected experience/credentials, six focus areas, assessment/process, services preview; real consultation photographs replace the rejected AI images locally | Final visual sign-off and publication of the November 26 photo replacements. Image provenance is recorded in `docs/image-credits.md`. |
 | About V1 | Portrait/bio, context, experience, qualifications, focus areas, advisory invitation/process | Confirm conflicting FFI and Denver credential wording before publishing new claims. |
 | Services V1 | Four illustrated services, audience/help/outcome blocks and closing CTA | Client copy sign-off. Duplicate Board copy in 1:1 and reversed help/outcome labels were corrected rather than reproduced. |
 | Self-Assessment V1 | Unbroken title, starting-point emphasis, privacy explanation, separated facts, process, left-aligned contact strip | Contact currently opens email; the separate automated conversation-request requirement remains below. |
@@ -765,7 +765,7 @@ Additional source: Gilbert Rev3 written checklist and identity exploration image
 - [x] Apply both November 19 correction documents locally.
   - Visual feedback 1-4: larger full-width logo tagline, consistent bilingual heading/button capitals, one purple desktop assessment CTA with one mobile menu entry, and all four public hero gradients restored.
   - Visual feedback 5-6: intro divider, outlined How It Works steps, result chips, outlined Profile Use notice, separated required-fields note and primary action, privacy disclaimer/link beneath the action.
-  - Visual feedback 7: replace both consultation images with the explicitly approved client-supplied recreated images featuring Gilbert; preserve the prior licensed photo and record provenance.
+  - Visual feedback 7: replaced both consultation images with the then-approved client-supplied recreated images featuring Gilbert; this image decision was superseded by the November 26 no-AI feedback below.
   - Copy corrections: committee experience 5+ years (chair since 2025 in About), operational/executive experience 12+ years, iPEC Certified Professional Coach instead of ICF, Family Council & Family Agreements, consistent assessment-introduction heading on all three entry pages, revised About headline, Bridging Generations, Confidentiality Throughout, footer copy, Services headline/introduction, What You Can Expect and Start With A Conversation closing copy.
   - Terminology notes: retain Self-Assessment/Autoevaluacion, distinguish non-executive experience from independent board service, use Board Director Diploma for IMD, align meanings in English/Spanish and distinguish business families from their companies.
 - [x] Verify the correction revision locally on phones and desktop.
@@ -784,6 +784,8 @@ Additional source: Gilbert Rev3 written checklist and identity exploration image
   - Native controls, inline phone playback, 16:9 framing, static posters and no autoplay or video preloading. The six supplied 720p review copies are unchanged.
   - User authorized publishing these drafts for Enrique to review on November 26. Public video assets replace the initial development-only preview.
 - [ ] Review the published draft placements with Enrique and check playback on physical iPhone/Android devices. Final video editing and approval are separate from this layout preview.
+- [x] Replace the two AI consultation photos locally following Enrique's November 26 feedback. Use real Pexels photographs, preserve Gilbert's portraits and the draft videos, update English/Spanish alt text, and record licenses in `docs/image-credits.md`.
+- [ ] Review and publish the real-photo replacements; check the final crops on a physical phone.
 
 - [x] Organize the Gilbert Devlyn project documents and local work (November 14).
   - Created the clearly named `Gilbert Devlyn Website` collection under `E:\Client Github repos\KIER Projects`, with current code, document indexes, all six November PDFs, meeting/review notes and selected QA evidence.

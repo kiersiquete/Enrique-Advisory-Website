@@ -435,10 +435,10 @@ export function HomePage({ copy, language, onNavigate }) {
           </div>
           <img
             className="assessment-photo"
-            src="/brand/gilbert-consultation-landscape.webp"
+            src="/brand/advisory-meeting-vlada-karpovich-7433856.jpg"
             alt={text.assessmentImageAlt}
-            width="1500"
-            height="1000"
+            width="1125"
+            height="750"
             loading="lazy"
           />
         </div>
@@ -449,10 +449,10 @@ export function HomePage({ copy, language, onNavigate }) {
             <p className="site-eyebrow">{text.servicesLabel}</p>
             <h2>{text.servicesTitle}</h2>
             <img
-              src="/brand/gilbert-consultation-portrait.webp"
+              src="/brand/advisory-discussion-mikhail-nilov-8729931.jpg"
               alt={text.advisoryImageAlt}
-              width="768"
-              height="1376"
+              width="1000"
+              height="1498"
               loading="lazy"
             />
           </div>

@@ -66,7 +66,7 @@ for (const language of ["en", "es"]) {
   for (const value of Object.values(website)) assert.ok(value?.length, `empty ${language} website copy`);
   assert.notEqual(COPY[language].services.items[1].summary, COPY[language].services.items[3].summary, "1:1 advisory must not duplicate board services");
 }
-for (const asset of ["portrait-home", "portrait-about", "wordmark", "wordmark-white", "ffi", "imd", "denver", "ipec", "gilbert-consultation-portrait", "gilbert-consultation-landscape", ...Array.from({ length: 6 }, (_, i) => `focus-${i + 1}`), ...Array.from({ length: 4 }, (_, i) => `service-${i + 1}`)]) {
+for (const asset of ["portrait-home", "portrait-about", "wordmark", "wordmark-white", "ffi", "imd", "denver", "ipec", ...Array.from({ length: 6 }, (_, i) => `focus-${i + 1}`), ...Array.from({ length: 4 }, (_, i) => `service-${i + 1}`)]) {
   assert.ok(existsSync(`public/brand/${asset}.webp`), `missing design asset: ${asset}`);
 }
 const websiteSource = readFileSync("src/components/WebsitePages.jsx", "utf8");
@@ -84,8 +84,16 @@ for (const topic of ["home", "about", "services", "assessment"]) {
     assert.ok(existsSync(`public/videos/drafts/${video}-${language}.mp4`), `missing ${topic} ${language} video`);
   }
 }
-assert.match(websiteSource, /gilbert-consultation-landscape\.webp/, "Home uses the newly approved client-supplied image");
-assert.match(websiteSource, /gilbert-consultation-portrait\.webp/, "Services preview uses the newly approved client-supplied image");
+for (const photo of ["advisory-meeting-vlada-karpovich-7433856.jpg", "advisory-discussion-mikhail-nilov-8729931.jpg"]) {
+  assert.ok(websiteSource.includes(`/brand/${photo}`), `Home must use the real photograph: ${photo}`);
+  assert.ok(existsSync(`public/brand/${photo}`), `missing real photograph: ${photo}`);
+}
+assert.doesNotMatch(websiteSource, /gilbert-consultation-(landscape|portrait)\.webp/, "Home must not display the rejected AI consultation images");
+for (const language of ["en", "es"]) {
+  for (const key of ["assessmentImageAlt", "advisoryImageAlt"]) {
+    assert.doesNotMatch(WEBSITE_COPY[language][key], /Gilbert|client/i, "Stock photo descriptions must not imply Gilbert or his clients are pictured");
+  }
+}
 assert.doesNotMatch(websiteSource, /logo: "icf"/, "do not claim a direct ICF credential");
 assert.doesNotMatch(websiteSource, /family-governance-roundtable\.png/, "Home must not reference the replaced AI-generated image");
 assert.doesNotMatch(websiteSource, /555.?123|123.?4567|Family Business.*Fellow/, "do not publish placeholder phone numbers or unconfirmed qualifications");

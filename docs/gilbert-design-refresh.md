@@ -1,4 +1,4 @@
-# Gilbert Devlyn Design Refresh - Updated November 19, 2026
+# Gilbert Devlyn Design Refresh - Updated November 26, 2026
 
 The single task list is section 23 of `Gilbert_Devlyn_Website_SOP.md`. This document records implementation choices and test evidence, not a second backlog. Enrique remains credited as the source of the supplied design feedback; Gilbert Devlyn is the website/client name.
 
@@ -23,10 +23,12 @@ The single task list is section 23 of `Gilbert_Devlyn_Website_SOP.md`. This docu
 - The PDFs disagree on FFI membership/certification wording. The site uses certification wording, not the unconfirmed Fellow claim.
 - The supplied Denver degree label differs from existing site content. The existing IMBA and Management/Marketing wording is retained pending Enrique's confirmation.
 - The new Home reference has no video section. The implementation follows the new reference; a real Gilbert video remains a separate content decision.
-- Both Home consultation images now use the client-supplied recreated demonstrations featuring Gilbert, explicitly approved by the user on November 19. The former Pexels image remains available but is not displayed. Provenance is recorded in `docs/image-credits.md`.
+- November 26 feedback supersedes the November 19 approval of recreated consultation images. Both Home placements now use real Pexels photographs by Vlada Karpovich and Mikhail Nilov. Bilingual alternative text does not claim the subjects are Gilbert or his clients. Provenance is recorded in `docs/image-credits.md`; publication of this replacement revision is pending.
 - The white-to-sage gradient is restored on all four public page heroes. The enlarged logo tagline spans the wordmark width. Phone layouts retain readable typography, compact disclosures and accessible controls.
 
 ## November 19 Document Corrections
+
+November 26 photo follow-up: replaced only the two Home consultation photographs, preserved the full group-photo frame, and adjusted the portrait crop for desktop/tablet/phone. `npm run verify` passed. Browser review covered English and Spanish, 320px/390px phones, 768px tablet and 1440px desktop with both images loaded and no horizontal overflow. Physical-device testing and publication remain pending; scoring, email and database code were not changed.
 
 Sources: [Gilbert Devlyn - Live version feedback](https://docs.google.com/document/d/1pB-DoiXkK-Yj-vQUOWPbtzAViNSFpv70EWYyUOZ7kTo/edit) and the supplied `correcciones.docx`. Both are implemented and locally verified, then pushed as `233162d` on November 19. Live deployment verification remains pending.
 
