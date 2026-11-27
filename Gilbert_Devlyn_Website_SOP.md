@@ -784,6 +784,7 @@ Additional source: Gilbert Rev3 written checklist and identity exploration image
   - Native controls, inline phone playback, 16:9 framing, static posters and no autoplay or video preloading. The six supplied 720p review copies are unchanged.
   - User authorized publishing these drafts for Enrique to review on November 26. Public video assets replace the initial development-only preview.
 - [ ] Review the published draft placements with Enrique and check playback on physical iPhone/Android devices. Final video editing and approval are separate from this layout preview.
+- [x] Replace Spanish About and Services with the November 26 delivery's About V3 and Services V2 exports (November 28). Reuse the revised Services video for the Spanish self-assessment from 59 seconds; refresh its poster and both page posters, and version these URLs. English and Home videos remain unchanged. User authorized pushing this preview for Enrique to review; final content approval remains pending.
 - [x] Replace the two AI consultation photos locally following Enrique's November 26 feedback. Use real Pexels photographs, preserve Gilbert's portraits and the draft videos, update English/Spanish alt text, and record licenses in `docs/image-credits.md`.
 - [ ] Review and publish the real-photo replacements; check the final crops on a physical phone.
 

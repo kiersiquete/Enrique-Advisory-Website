@@ -372,6 +372,7 @@ function DraftVideo({ topic, language }) {
   };
   const title = titles[topic][language];
   const file = topic === "assessment" ? "services" : topic;
+  const revision = language === "es" && (file === "about" || file === "services") ? "?v=20261128" : "";
   const start = topic === "assessment" ? `#t=${language === "es" ? 59 : 46}` : "";
   return (
     <section className="site-band draft-video-section" aria-labelledby="gilbert-video-title">
@@ -379,8 +380,8 @@ function DraftVideo({ topic, language }) {
         <h2 id="gilbert-video-title">{title}</h2>
         <video
           key={`${topic}-${language}`}
-          src={`/videos/drafts/${file}-${language}.mp4${start}`}
-          poster={`/videos/drafts/${topic}-${language}.jpg`}
+          src={`/videos/drafts/${file}-${language}.mp4${revision}${start}`}
+          poster={`/videos/drafts/${topic}-${language}.jpg${revision}`}
           width="1280"
           height="720"
           controls

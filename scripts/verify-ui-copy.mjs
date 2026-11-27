@@ -76,6 +76,9 @@ assert.match(draftVideoSource, /preload="none"/, "draft videos must not download
 assert.match(draftVideoSource, /\bcontrols\b/, "draft videos need playback controls");
 assert.match(draftVideoSource, /\bplaysInline\b/, "phone playback must stay inline");
 assert.doesNotMatch(draftVideoSource, /\bautoPlay\b/, "draft videos must not autoplay");
+assert.match(draftVideoSource, /language === "es" && \(file === "about" \|\| file === "services"\) \? "\?v=20261128" : ""/, "only the revised Spanish videos should get the new cache version");
+assert.ok(draftVideoSource.includes(".mp4${revision}${start}"), "video cache versions must precede assessment time fragments");
+assert.ok(draftVideoSource.includes(".jpg${revision}"), "revised video posters must also bypass the old cache");
 for (const topic of ["home", "about", "services", "assessment"]) {
   assert.ok(websiteSource.includes(`<DraftVideo topic="${topic}" language={language} />`), `missing localized ${topic} video preview`);
   for (const language of ["en", "es"]) {
