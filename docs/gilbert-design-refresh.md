@@ -57,11 +57,20 @@ Sources: [Gilbert Devlyn - Live version feedback](https://docs.google.com/docume
 
 - The user approved publishing draft videos from the November 12 Frame.io share for Enrique to review their placement. Video editing and final content approval are outside this preview.
 - Home uses `home-en.mp4` / `home-es.mp4` (when families seek support); About uses `about-en.mp4` / `about-es.mp4` (who Gilbert is); Services uses `services-en.mp4` / `services-es.mp4` (working with Gilbert).
-- The self-assessment introduction uses the Services source starting at 46 seconds in English and 59 seconds in Spanish. No video is added to questions or results.
+- The self-assessment introduction uses the Services source starting at 45 seconds in English and 59 seconds in Spanish (English adjusted from 46 seconds with the December 2 delivery). No video is added to questions or results.
 - Six 720p review copies and eight poster images live in `public/videos/drafts/`. Native controls, `playsInline`, no autoplay and `preload="none"` preserve the click-to-play preview behavior. Videos now render in production rather than only on localhost.
 - November 28 update: replace Spanish About with `ES_Quien_Soy_v3.mp4` (70.571 seconds) and Spanish Services with `ES_¿Cómo se ve trabajar conmigo_V2.mp4` (87.531 seconds), using the unchanged 720p review downloads from the [November 26 Frame.io delivery](https://next.frame.io/share/dfa9f388-a871-4f30-9332-7ceaf3dab4c3/). The Spanish assessment still starts the Services source at 59 seconds, on its assessment title card. Refresh the three Spanish posters and version their media URLs to avoid stale browser caches. English and Home assets are unchanged. This is a user-authorized preview for Enrique, not final editorial approval.
 - November 28 verification: `npm run verify` passed, including the production build (existing large-chunk warning). Browser playback checks confirmed the revised sources and durations, assessment playback at 59 seconds, phone-sized layouts without horizontal overflow, and unchanged English/Home URLs. Physical phones and a complete editorial/audio review were not checked. The optional React Doctor command stalled without output and was stopped; no score was available.
 - Local browser checks verified all six sources play, language-specific assessment start times, desktop layout and 320/390px phone layouts. Physical-device playback and final audio/content approval remain separate checks.
+
+### December 3 Video Refresh
+
+- User authorized replacing and publishing the full [December 2 Frame.io delivery](https://next.frame.io/share/29c47e09-abc6-4994-bcd6-b8f83caf4d73/), keeping the existing placements.
+- English: Home V2 (64.405 seconds), About V3 (91.925 seconds), Services V2 (70.699 seconds). Spanish: Home V2 (69.376 seconds), About V4 (70.571 seconds), Services V2 re-export (87.531 seconds).
+- Copy the six supplied 720p H.264/AAC review files without re-encoding and refresh all eight posters. Version every video/poster URL with `v=20261203` so the earlier previews are not reused from browser caches.
+- Keep the shared Services source for assessment introductions, starting at 45 seconds in English to include the opening sentence and 59 seconds in Spanish on the assessment title card. Native controls, inline playback, no autoplay and no preloading remain unchanged.
+- Verification: `npm run verify` passed, including the production build (existing large-chunk warning). React Doctor reported no issues in changed files; its remote scoring service was unavailable. All six files matched their supplied downloads by SHA256 and decoded fully without errors.
+- Chrome browser-tab checks confirmed all six sources play, assessment starts at 45/59 seconds, refreshed posters, and all eight page/language combinations without horizontal overflow at 390px and 1440px viewport widths. Temporary viewport overrides were reset. No assessment submissions were sent; physical-phone playback and a full editorial/audio review remain unverified.
 
 ## Verification
 

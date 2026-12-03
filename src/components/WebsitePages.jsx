@@ -372,8 +372,8 @@ function DraftVideo({ topic, language }) {
   };
   const title = titles[topic][language];
   const file = topic === "assessment" ? "services" : topic;
-  const revision = language === "es" && (file === "about" || file === "services") ? "?v=20261128" : "";
-  const start = topic === "assessment" ? `#t=${language === "es" ? 59 : 46}` : "";
+  const revision = "?v=20261203";
+  const start = topic === "assessment" ? `#t=${language === "es" ? 59 : 45}` : "";
   return (
     <section className="site-band draft-video-section" aria-labelledby="gilbert-video-title">
       <div className="site-container draft-video-content">
