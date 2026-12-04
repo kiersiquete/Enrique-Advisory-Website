@@ -475,7 +475,7 @@
 .assessment-photo {
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 2 / 3;
   align-self: center;
   border-radius: 8px;
   object-fit: cover;

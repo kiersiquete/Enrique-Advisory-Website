@@ -2,7 +2,7 @@
 
 ## Current Home Photographs - December 5, 2026
 
-Enrique selected these two Unsplash photographs to replace the Home-page stock photos. Following the user's placement correction, the hand photograph fills the landscape self-assessment slot; the note-taking photograph fills the taller services preview. Both language versions share these assets, with descriptive English/Spanish alternative text. Gilbert's portraits, videos and all other pages are unchanged.
+Enrique selected these two Unsplash photographs to replace the Home-page stock photos. Following the user's placement correction, the hand photograph fills the self-assessment slot; the note-taking photograph fills the services preview. The user subsequently requested a vertical frame for the hand photograph. Both language versions share these assets, with descriptive English/Spanish alternative text. Gilbert's portraits, videos and all other pages are unchanged.
 
 ### Home Services Preview
 
@@ -20,7 +20,7 @@ Enrique selected these two Unsplash photographs to replace the Home-page stock p
 - Source: https://unsplash.com/photos/persons-left-hand-with-blue-light-yHeEBSkFuBE
 - Source metadata: published September 29, 2020; Taipei, Taiwan.
 - Download: https://images.unsplash.com/photo-1601402161713-3a340fef0a1b?auto=format&fit=max&fm=jpg&q=85&w=1600
-- CSS crops at `center 70%` to retain the hand in the existing 3:2 desktop and phone frames.
+- CSS uses a responsive 2:3 portrait frame with `center 70%` positioning to retain the hand on desktop and phone.
 
 Both source pages and the [Unsplash License](https://unsplash.com/license) were checked December 5, 2026. The pages identify these as free photographs; the license permits free commercial use and modification without required attribution. Only Unsplash's standard resizing/compression was used, with no generative editing. These are illustrative stock photographs, not evidence of Gilbert's clients or endorsements. Do not resell unchanged photographs or compile a competing image service.
 
