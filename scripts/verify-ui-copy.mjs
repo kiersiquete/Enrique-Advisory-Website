@@ -89,10 +89,12 @@ for (const topic of ["home", "about", "services", "assessment"]) {
     assert.ok(existsSync(`public/videos/drafts/${video}-${language}.mp4`), `missing ${topic} ${language} video`);
   }
 }
-for (const photo of ["advisory-meeting-vlada-karpovich-7433856.jpg", "advisory-discussion-mikhail-nilov-8729931.jpg"]) {
+for (const photo of ["home-notes-kelly-sikkema.jpg", "home-reflection-lisanto.jpg"]) {
   assert.ok(websiteSource.includes(`/brand/${photo}`), `Home must use the real photograph: ${photo}`);
   assert.ok(existsSync(`public/brand/${photo}`), `missing real photograph: ${photo}`);
 }
+assert.match(websiteSource, /className="assessment-photo"\s+src="\/brand\/home-reflection-lisanto\.jpg"/, "Home self-assessment must use Enrique's hand photo");
+assert.match(websiteSource, /src="\/brand\/home-notes-kelly-sikkema\.jpg"\s+alt=\{text.advisoryImageAlt\}/, "Home services preview must use Enrique's note-taking photo");
 assert.doesNotMatch(websiteSource, /gilbert-consultation-(landscape|portrait)\.webp/, "Home must not display the rejected AI consultation images");
 for (const language of ["en", "es"]) {
   for (const key of ["assessmentImageAlt", "advisoryImageAlt"]) {

@@ -1,8 +1,32 @@
 # Image Credits
 
-## Current Consultation Photographs - November 26, 2026
+## Current Home Photographs - December 5, 2026
 
-Enrique's latest feedback rejects the recreated AI consultation photos. Both Home placements now use real Pexels photographs; Gilbert's portraits and draft videos are unchanged. These are stock photographs, not evidence of Gilbert's clients or an endorsement by the people shown.
+Enrique selected these two Unsplash photographs to replace the Home-page stock photos. Following the user's placement correction, the hand photograph fills the landscape self-assessment slot; the note-taking photograph fills the taller services preview. Both language versions share these assets, with descriptive English/Spanish alternative text. Gilbert's portraits, videos and all other pages are unchanged.
+
+### Home Services Preview
+
+- Local asset: `public/brand/home-notes-kelly-sikkema.jpg` (1200 x 800 pixels, 72,944 bytes).
+- Photographer: Kelly Sikkema.
+- Source: https://unsplash.com/photos/a-person-sitting-at-a-table-writing-on-a-piece-of-paper--OP6XsPyrmM
+- Source metadata: published March 31, 2024; Sony ILCE-7M4.
+- Download: https://images.unsplash.com/photo-1711843250791-d81f5508364f?auto=format&fit=max&fm=jpg&q=85&w=1200
+- CSS uses a centered crop in the existing desktop and phone frames, retaining the writing hand and notebook.
+
+### Home Self-Assessment Photograph
+
+- Local asset: `public/brand/home-reflection-lisanto.jpg` (1600 x 2525 pixels, 198,165 bytes).
+- Photographer: Lisanto (Unsplash: @lisanto_).
+- Source: https://unsplash.com/photos/persons-left-hand-with-blue-light-yHeEBSkFuBE
+- Source metadata: published September 29, 2020; Taipei, Taiwan.
+- Download: https://images.unsplash.com/photo-1601402161713-3a340fef0a1b?auto=format&fit=max&fm=jpg&q=85&w=1600
+- CSS crops at `center 70%` to retain the hand in the existing 3:2 desktop and phone frames.
+
+Both source pages and the [Unsplash License](https://unsplash.com/license) were checked December 5, 2026. The pages identify these as free photographs; the license permits free commercial use and modification without required attribution. Only Unsplash's standard resizing/compression was used, with no generative editing. These are illustrative stock photographs, not evidence of Gilbert's clients or endorsements. Do not resell unchanged photographs or compile a competing image service.
+
+## Superseded Consultation Photographs - November 26, 2026 (Not Displayed)
+
+Enrique's November 26 feedback rejected the recreated AI consultation photos. Both Home placements then used real Pexels photographs; Gilbert's portraits and draft videos were unchanged. These are stock photographs, not evidence of Gilbert's clients or an endorsement by the people shown.
 
 ### Home Services Preview
 
@@ -16,7 +40,7 @@ Enrique's latest feedback rejects the recreated AI consultation photos. Both Hom
 
 ### Home Self-Assessment Photograph
 
-The previously licensed Vlada Karpovich photograph below is displayed again. Its full landscape frame is preserved at desktop and phone widths. Both Pexels source pages and the license were rechecked November 26, 2026.
+The previously licensed Vlada Karpovich photograph below was displayed again on November 26, preserving its full landscape frame. Both Pexels source pages and the license were rechecked November 26, 2026.
 
 ## Superseded Consultation Images - November 19, 2026 (Not Displayed)
 
@@ -27,7 +51,7 @@ The previously licensed Vlada Karpovich photograph below is displayed again. Its
 - Only web resizing/compression was performed; responsive cropping is handled by CSS. Alternative text describes illustrative consultation scenes without claiming these are real clients.
 - No independent license or photographer credit was supplied. Permission/provenance relies on the supplied client assets and the user's approval; do not describe these assets as royalty-free or independently verified non-AI photographs.
 
-## Vlada Karpovich Photograph (Displayed Again November 26)
+## Vlada Karpovich Photograph (Superseded December 5)
 
 - Local asset: `public/brand/advisory-meeting-vlada-karpovich-7433856.jpg`
 - Photographer: Vlada Karpovich.

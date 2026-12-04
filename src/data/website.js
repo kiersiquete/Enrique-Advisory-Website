@@ -140,8 +140,8 @@ export const WEBSITE_COPY = {
     profileIntro:
       "Your information helps Gilbert read the results in the right context. This profile stays connected to your result.",
     portraitAlt: "Gilbert Devlyn, family enterprise advisor",
-    assessmentImageAlt: "Professionals discussing business around a conference table",
-    advisoryImageAlt: "Two professionals reviewing documents together",
+    assessmentImageAlt: "A hand reaching toward blue and coral light",
+    advisoryImageAlt: "A person writing notes in a notebook at a wooden table",
     policy: "Privacy Policy",
   },
   es: {
@@ -285,9 +285,9 @@ export const WEBSITE_COPY = {
     profileIntro:
       "Tu información ayuda a Gilbert a interpretar los resultados en el contexto adecuado. Este perfil permanece vinculado a tu resultado.",
     portraitAlt: "Gilbert Devlyn, asesor de familias empresarias",
-    assessmentImageAlt: "Profesionales conversando en una mesa de reuniones",
+    assessmentImageAlt: "Una mano extendida hacia una luz azul y coral",
     advisoryImageAlt:
-      "Dos profesionales revisando documentos juntos",
+      "Una persona tomando notas en un cuaderno sobre una mesa de madera",
     policy: "Política De Privacidad",
   },
 };
